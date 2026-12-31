@@ -4,7 +4,7 @@ import {mkdirSync,writeFileSync,globSync} from 'node:fs';import {resolve} from '
 const {chromium}=await import(process.env.PLAYWRIGHT||'playwright');
 const [html,W,H,out]=[process.argv[2],+process.argv[3],+process.argv[4],process.argv[5]];mkdirSync(out,{recursive:true});
 const exe=globSync(process.env.HOME+'/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell').sort().at(-1);
-const b=await chromium.launch(exe?{executablePath:exe}:{});const p=await b.newPage({viewport:{width:W,height:H+200},deviceScaleFactor:1.5});
+let b;for(const o of [...(exe?[{executablePath:exe}]:[]),{channel:'chrome'},{channel:'msedge'},{}]){try{b=await chromium.launch(o);break}catch{}}if(!b){console.error('Chrome이나 Edge를 설치한 뒤 다시 실행해 주세요.');process.exit(1)}const p=await b.newPage({viewport:{width:W,height:H+200},deviceScaleFactor:1.5});
 await p.goto(pathToFileURL(resolve(html)).href,{waitUntil:'networkidle'});
 await p.addStyleTag({content:`*{animation:none!important;transition:none!important}#bar,#toc,#lb,#w>footer,.note,.cp:not(div),.btn[data-cp],button[data-cp],.vh{display:none!important}
  html,body,#w,main,#st{background:transparent!important}[data-go],.fd{display:none!important}main{overflow:visible!important}#st{position:absolute!important;transform:none!important;left:0!important;top:0!important;width:${W}px!important;height:${H}px!important}#w{position:static!important}

@@ -4,12 +4,12 @@
 글만 고치려면 content.py를, 색과 글자 크기는 page.css 맨 위와 맨 아래를, 노트는 notes.py를 고친다.
 장을 만드는 함수: lead(왼쪽 제목, 오른쪽 내용), full(위 제목, 아래 내용), say(큰 문장), qt(인용), mod(부 표지), flip(넘기는 화면)
 """
-import base64, html, io, json, pathlib, re
+import base64, html, io, json, pathlib, re, sys
 from fontTools import subset, ttLib
 H = pathlib.Path(__file__).resolve().parent; OUT = H.parent
 e = lambda s: html.escape(str(s), quote=True)
 def m(s): return re.sub(r'\[\[(.+?)\]\]', r'<b class="k">\1</b>', e(s)).replace(' | ', '<br>')
-SL, MOD, QS = [], [], ['']
+SL, MOD, QS, EXTRA = [], [], [''], {}
 U = dict(bcg='https://web-assets.bcg.com/eb/92/4b39b729403fb6fcae4ff974b234/ai-at-work-slideshow-jun-2026-1.pdf', ms='https://doi.org/10.1145/3706598.3713778',
     hbs='https://doi.org/10.2139/ssrn.4573321', codex='https://developers.openai.com/codex/learn/best-practices', cc='https://code.claude.com/docs/en/best-practices',
     pr='https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices', mol='https://www.oneusefulthing.org/p/getting-started-with-ai-good-enough',
@@ -46,18 +46,25 @@ def prompt(p, c=''): return f'<div class="pr {c}"><pre>{fill(p)}</pre><button ty
 def steps(xs): return '<ol class="st">' + ''.join(f'<li><b>{m(a)}</b><span>{m(b)}</span></li>' for a, b in xs) + '</ol>'
 def quote(q, who, k): return f'<blockquote><p>{m(q)}</p><cite>{e(who)}</cite></blockquote>'
 def img(n):
-    p = H / 'img' / f'{n}.jpg'; return 'data:image/jpeg;base64,' + base64.b64encode(p.read_bytes()).decode()
+    return 'data:image/jpeg;base64,' + base64.b64encode(EXTRA.get(n) or (H / 'img' / f'{n}.jpg').read_bytes()).decode()
 
 exec(compile((H / 'content.py').read_text('utf-8'), 'content.py', 'exec'))
 exec(compile((H / 'notes.py').read_text('utf-8'), 'notes.py', 'exec'))
 assert [x[0] for x in SL] == [a for a, _ in NOTES], next((i + 1, x[0], a) for i, (x, (a, _)) in enumerate(zip(SL, NOTES + [('없음', '')] * 99)) if x[0] != a)
+
+# 우리 회사용: python build.py <company/settings.toml> <나올 파일.html>. make.py가 부른다
+TITLE, CSS, DEST = 'AI 활용의 기본', (H / 'page.css').read_text('utf-8'), OUT / 'ai-basics-formal.html'
+if len(sys.argv) > 2:
+    import company
+    C = company.load(sys.argv[1]); SL, MOD, NOTES = company.apply(C, globals(), pathlib.Path(sys.argv[1]).resolve().parent)
+    CSS, TITLE, DEST = company.css(C, CSS), C.get('title') or TITLE, pathlib.Path(sys.argv[2])
 
 nav = ''.join(f'<div><button type="button" data-n="{s}"><b>{e(t)}</b><i>{s + 1}</i></button>' + ''.join(f'<button type="button" data-n="{j}"><span>{e(x[0])}</span><i>{j + 1}</i></button>' for j, x in enumerate(SL) if x[3] == k and j != s) + '</div>' for k, (t, s, _) in enumerate(MOD))
 body = ''.join(f'<section class="sl {c}" id="p{j + 1}" aria-label="{e(t)}">{b}' + ('' if c.split()[0] in ('cover', 'mod') else f'<footer><span>{e(MOD[k][0])}</span><span>{j + 1}</span></footer>') + f'<aside class="note">{e(NOTES[j][1])}</aside></section>' for j, (t, b, c, k) in enumerate(SL))
 text = html.unescape(re.sub(r'<[^>]+>', '\n', body))
 f = ttLib.TTFont(H / 'fonts/PretendardVariable.woff2'); o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern', 'liga', 'tnum', 'calt']
 sb = subset.Subsetter(o); sb.populate(text=text + ''.join(map(chr, range(32, 127))) + '목차전체화면이전다음인쇄복사됨←→닫기발표자노트'); sb.subset(f); buf = io.BytesIO(); f.flavor = 'woff2'; f.save(buf)
-css = '@font-face{font-family:P;font-weight:45 920;src:url(data:font/woff2;base64,' + base64.b64encode(buf.getvalue()).decode() + ')}\n' + (H / 'page.css').read_text('utf-8')
-page = f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>AI 활용의 기본</title><style>{css}</style></head><body><main id="st">{body}</main><nav id="bar"><button type="button" id="tc" aria-expanded="false">목차</button><span id="ct"></span><button type="button" id="pv" aria-label="이전">←</button><button type="button" id="nx" aria-label="다음">→</button><button type="button" id="nt" aria-pressed="false">노트</button><button type="button" id="pt">인쇄</button><button type="button" id="fs">전체 화면</button></nav><div id="toc" hidden>{nav}</div><script>{(H / "page.js").read_text("utf-8")}</script></body></html>'
-(OUT / 'ai-basics-formal.html').write_text(page, 'utf-8')
+css = '@font-face{font-family:P;font-weight:45 920;src:url(data:font/woff2;base64,' + base64.b64encode(buf.getvalue()).decode() + ')}\n' + CSS
+page = f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{e(TITLE)}</title><style>{css}</style></head><body><main id="st">{body}</main><nav id="bar"><button type="button" id="tc" aria-expanded="false">목차</button><span id="ct"></span><button type="button" id="pv" aria-label="이전">←</button><button type="button" id="nx" aria-label="다음">→</button><button type="button" id="nt" aria-pressed="false">노트</button><button type="button" id="pt">인쇄</button><button type="button" id="fs">전체 화면</button></nav><div id="toc" hidden>{nav}</div><script>{(H / "page.js").read_text("utf-8")}</script></body></html>'
+DEST.write_text(page, 'utf-8')
 print('장', len(SL), 'KB', len(page) // 1024)
