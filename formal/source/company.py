@@ -1,9 +1,9 @@
 """company/settings.toml을 읽어 우리 회사용 장표로 바꾼다. build.py가 설정 파일을 받았을 때만 쓴다."""
 import colorsys, io, pathlib, re, sys, tomllib
-CASES = ['일하는 동안 쌓이는 기록', '보고 화면 하나를 만들기 위한 사례 조사', '같은 보고서, 기준 화면을 정하기 전과 후', '보고 바로 판단할 수 있는 형태', '두 달 동안 바뀐 홈페이지 첫 화면', '한 문장을 다시 쓴 열두 번', '어느 쪽에 더 마음이 갑니까?', '소개서 한 부가 네 번 바뀐 과정', '막힌 곳마다 바꿔 온 방식', '업무 도구도 같은 방식으로']
+CASES = ['기록은 얼마나 쌓였나요?', '좋은 예시는 어떻게 찾나요?', '예시를 하나로 정하면 얼마나 달라지나요?', '어떻게 보여 주면 바로 판단할 수 있나요?', '홈페이지 첫 화면은 어떻게 바뀌었나요?', '한 문장을 몇 번이나 고쳤나요?', '어느 쪽에 더 마음이 가나요?', '소개서는 어떻게 바뀌었나요?', '막힐 때마다 무엇을 바꿨나요?', '업무 도구는 어떻게 바뀌었나요?']
 SHORT = ['시작', '컨텍스트', '레퍼런스', '프롬프트']
-LENGTH = {'60': (SHORT, ['모두 따라 할 필요는']), '90': (SHORT + ['에이전트', '결과 검토'], ['모두 따라 할 필요는']), '180': (SHORT + ['에이전트', '결과 검토', '직접 해 보기'], ['넣어도 되는 것과'])}
-END = ('오늘 맡길 일', '자료 안내')
+LENGTH = {'60': (SHORT, ['모두 따라 할 필요는']), '90': (SHORT + ['에이전트', '결과 검토'], ['모두 따라 할 필요는']), '180': (SHORT + ['에이전트', '결과 검토', '직접 해 보기'], ['무엇을 넣어도 되나요'])}
+END = ('오늘 맡길 일', '이 자료는 어떻게 쓰면 되나요?')
 KEYS = {'company', 'title', 'subtitle', 'date', 'color', 'dark', 'length', 'drop', 'keep_wishket_cases', 'policy', 'words', 'case'}
 CKEYS = {'slide', 'title', 'text', 'images', 'labels', 'texts', 'table', 'source', 'note'}
 def stop(s): sys.exit('설정을 확인해 주세요: ' + s)
@@ -79,7 +79,7 @@ def apply(C, g, base):
             (t, b, c, _), z = new[x['t']]; x.update(t=t, b=b, c=c, n=z.get('note') or '우리 회사 사례입니다. 무엇이 왜 달라졌는지를 말합니다.')
     p = C.get('policy', {})
     for x in X:
-        if x['t'] == '넣어도 되는 것과 넣지 않는 것':
+        if x['t'] == '무엇을 넣어도 되나요?':
             for k, h in (('ok', '넣어도 되는 것'), ('no', '넣지 않는 것')):
                 if p.get(k):
                     x['b'], n = re.subn(rf'(<h3>{h}</h3><ul>).*?(</ul>)', lambda q: q[1] + ''.join(f'<li>{e(v)}</li>' for v in p[k]) + q[2], x['b'], flags=re.S); assert n == 1, h
@@ -117,7 +117,7 @@ def apply(C, g, base):
                 k = next(a for a in W if e(a) == q[0]); hit.add(k); return e(W[k])
             return rx.sub(r, s)
         for x in Y:
-            if x['t'].startswith('자료 안내') or x['t'] in {z[0][0] for z in new.values()}: continue
+            if x['t'].startswith('이 자료는 어떻게 쓰면 되나요?') or x['t'] in {z[0][0] for z in new.values()}: continue
             P = re.split(r'(<blockquote.*?</blockquote>|<p class="src">.*?</p>|<[^>]+>)', x['b'], flags=re.S); x['b'] = ''.join(v if i % 2 else sw(v) for i, v in enumerate(P))
             if 'qt' not in x['c'].split(): x['t'] = g['html'].unescape(sw(e(x['t']))); x['n'] = g['html'].unescape(sw(e(x['n'])))
         for k in set(W) - hit: print(f'알림: [words]의 "{k}"는 장표에 없는 말입니다.')
