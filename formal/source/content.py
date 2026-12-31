@@ -6,7 +6,7 @@ WORDS = [('에이전트', 5), ('프롬프트 엔지니어링', 3), ('MCP', 5), (
 add('들어 본 말은 몇 개인가요?', f'<header><h2>이 가운데 들어 본 말은 몇 개인가요?</h2><p>눌러서 세어 보세요. <b id="wc">0</b> / {len(WORDS)}</p></header><div class="bd wd">' + ''.join(f'<button type="button" class="w{n}" style="--i:{i}">{e(w)}</button>' for i, (w, n) in enumerate(WORDS)) + '</div>', 'full nv words')
 lead('AI 활용법, | 다 따라가야 할까요?', '<div class="nums two">' + f'<div>{cnt(311, "번")}<span>올해 나온 Claude Code 새 버전.<br>일주일에 여섯 번꼴</span></div><div>{cnt(7, "만 개")}<span>올해 GitHub에 올라온<br>에이전트 스킬 저장소</span></div></div>', src(('npm', 'npm 버전 기록'), ('gh', 'GitHub agent-skills 저장소')).replace('</p>', '. 2026년 12월 30일 기준</p>'), ph='g-flood')
 say('새로운 활용법을', '모두 따라갈 수는 없습니다.', '[[기본은 쉽게 바뀌지 않습니다.]]', ph='v-model')
-TOCAT = len(SL); full('오늘은 무엇을 다루나요?', '@@TOC@@', sub='여덟 가지 질문을 차례로 다루고, 끝에서 직접 해 봅니다.')
+TOCAT = len(SL); full('오늘은 무엇을 다루나요?', '@@TOC@@', sub='일곱 가지 질문을 차례로 다루고, 끝에서 직접 해 봅니다.')
 full('AI로 일할 때 무엇이 필요한가요?', '<div class="io">' + '<i>→</i>'.join(f'<div class="{"sp" if k else ""}"><h3>{a}</h3><ul>' + ''.join(f'<li><b>{x}</b><span>{y}</span></li>' for x, y in xs) + '</ul></div>' for k, (a, xs) in enumerate([('입력', [('컨텍스트', '업무의 배경과 기준'), ('레퍼런스', '기대하는 결과의 예시'), ('프롬프트', '목적이 분명한 지시')]), ('도구', [('에이전트', '파일을 열고 여러 단계를 처리')]), ('출력', [('결과 검토', '읽고 승인하기'), ('외부 공개', '실제 반응 보기'), ('업무 문서', '제안서, 발표 자료, 보고서')])])) + '</div><div class="loop sp"><span>고친 이유는 다음에 다시 씁니다</span></div>')
 lead('AI를 쓰면 | 무엇이 달라지나요?', '<div class="lv"><div><i style="height:16%"><em>시작</em></i><u></u><b>AI 없이</b></div><div><i class="hi" style="height:62%"><em>시작</em></i><u></u><b>AI와 함께</b></div><p>최고 수준</p></div>', '<p class="src">개념을 설명하기 위한 그림. 측정값이 아님</p>', sub='출발이 빨라집니다. 그다음은 여전히 사람의 몫입니다.')
 qt('AI는 이미 가진 [[전문성]]을 키워 줍니다.', '사이먼 윌리슨, Django 공동 개발자', 'wil', ph='g-read')
@@ -98,9 +98,6 @@ full('문서마다 무엇이 먼저 나와야 하나요?', tb(['문서', '맨 �
 full('순서만 바꿔도 달라질까요?', '<div class="bfa"><div><h4>분석한 순서대로 쓴 첫 문단</h4><p>지난 한 달 동안 고객 문의 150건을 세 유형으로 나누고 전월과 비교하였습니다.</p><span>그래서 무엇을 정해야 하나요?</span></div><div class="sp"><h4>결론부터 쓴 첫 문단</h4><p><b class="k">반품 안내 문구를 이번 주에 바꾸는 안을 승인해 주세요.</b> 11월 반품 문의가 35건에서 62건으로 늘었습니다. 늘어난 원인은 아직 확인하지 못했습니다.</p><span>정할 일과 근거가 바로 보입니다.</span></div></div>', '<p class="src">연습을 위해 만든 가상 자료</p>', sub='"읽는 사람이 정할 일을 첫 문장에 써 주세요."라고 지시하면 됩니다.')
 say('디자인과 말투는', '금방 나아집니다. 남는 것은', '[[고객에 대한 이해]]입니다.', ph='g-meet')
 
-mod('정리', '처음부터', '이렇게 일했을까요?')
-full('막힐 때마다 무엇을 바꿨나요?', tb(['시점', '막힌 것', '바꾼 것'], [('3월', '지시문마다 같은 말이 반복됨', '같은 말은 한곳에만 적음'), ('4월', '규칙을 더할수록 글이 나빠짐', '처음부터 다시 만듦'), ('9월', '할 일 목록에 메일 제목만 쌓임', '내가 움직여야 끝나는 일만 남김'), ('11월', '관리 화면을 만들고 열어 보지 않음', '화면을 줄이고 결과만 확인'), ('12월', '같은 지적을 매일 반복함', '자동 점검으로 막음')], '14 44 42', 'dense big'), KB('2026년'))
-full('업무 도구는 어떻게 바뀌었나요?', flip([('gr-1', '9월', '혼자 쓰던 프로그램의 화면 한쪽에서 시작했습니다.'), ('gr-2', '12월 1일', '필요한 기능만 떼어 따로 만들기로 했습니다.'), ('gr-3', '12월 2일', '의미 없는 단추와 글자를 뺐습니다.'), ('gr-4', '12월 3일', '하루 만에 다시 복잡해졌습니다.'), ('gr-5', '12월 7일', '보안 지적을 받고 닷새 만에 처음부터 다시 만들었습니다.'), ('gr-7', '현재', '지금도 쓰면서 고치고 있습니다.')]), KB('콘텐츠 검토 화면의 변화'))
 say('모두 따라 할 필요는', '없습니다.', '[[가장 번거로운 일 하나]]부터', '시작하세요.', ph='v-end')
 
 mod('환경 준비', '무엇을 갖추어야', '시작할 수 있나요?', ph='g-shelf', no=False)
@@ -131,5 +128,5 @@ full('어떤 순서로 입력하나요?', '<div class="run"><p><span></span><spa
 for i, (a, b, c, p) in enumerate(RUN): lead(a, f'<div class="big-n">{i + 1}</div><ol class="pg">' + ''.join(f'<li class="{"on" if j == i else "ok" if j < i else ""}"></li>' for j in range(7)) + f'</ol><dl class="need"><dt>준비할 것</dt><dd>{e(b)}</dd><dt>받을 것</dt><dd>{e(c)}</dd></dl>' + prompt(p) + ('<p class="nt">노란 칸은 자신의 업무로 바꾸어 입력합니다.</p>' if '[' in p else ''), sub=f'입력 {i + 1} / {len(RUN)}', cls='run1')
 say('오늘 맡길 일', '[[하나를 정하셨나요?]]', sub='부족해도 괜찮습니다. 고친 이유 한 줄만 남기세요.', ph='v-cover')
 full('이 자료는 어떻게 쓰면 되나요?', '<dl class="sh cr"><div><dt>고쳐 쓰기</dt><dd>사내 교육에 자유롭게 쓰고 고치셔도 됩니다. 회사 이름과 사례는 우리 회사 것으로 바꾸세요.</dd></div><div><dt>출처</dt><dd>위시켓 AI 기업교육, <a href="https://edu.wishket.com/?src=doc:ai-basics-formal:2612" target="_blank" rel="noopener">edu.wishket.com</a></dd></div><div><dt>인용과 화면</dt><dd>인용한 글과 다른 회사의 제품 화면은 각 저작권자의 것입니다. 장마다 적은 출처를 함께 남겨 주세요.</dd></div><div><dt>확인한 날</dt><dd>제품 화면과 요금은 2026년 12월 30일 기준입니다. 교육 전에 다시 확인하세요.</dd></div></dl>')
-_t = '<ol class="toc2">' + ''.join(f'<li><button type="button" data-n="{s}"><i>{k if 0 < k < 9 else "+"}</i><b>{e(t)}</b><span>{QS[k]}</span></button></li>' for k, (t, s, _) in enumerate(MOD) if k) + '</ol>'
+_t = '<ol class="toc2">' + ''.join(f'<li><button type="button" data-n="{s}"><i>{k if 0 < k < 8 else "+"}</i><b>{e(t)}</b><span>{QS[k]}</span></button></li>' for k, (t, s, _) in enumerate(MOD) if k) + '</ol>'
 SL[TOCAT] = (SL[TOCAT][0], SL[TOCAT][1].replace('@@TOC@@', _t)) + SL[TOCAT][2:]

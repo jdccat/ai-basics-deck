@@ -1,6 +1,6 @@
 """company/settings.toml을 읽어 우리 회사용 장표로 바꾼다. build.py가 설정 파일을 받았을 때만 쓴다."""
 import colorsys, io, pathlib, re, sys, tomllib
-CASES = ['기록은 얼마나 쌓였나요?', '좋은 예시는 어떻게 찾나요?', '예시를 하나로 정하면 얼마나 달라지나요?', '어떻게 보여 주면 바로 판단할 수 있나요?', '홈페이지 첫 화면은 어떻게 바뀌었나요?', '한 문장을 몇 번이나 고쳤나요?', '어느 쪽에 더 마음이 가나요?', '소개서는 어떻게 바뀌었나요?', '막힐 때마다 무엇을 바꿨나요?', '업무 도구는 어떻게 바뀌었나요?']
+CASES = ['기록은 얼마나 쌓였나요?', '좋은 예시는 어떻게 찾나요?', '예시를 하나로 정하면 얼마나 달라지나요?', '어떻게 보여 주면 바로 판단할 수 있나요?', '홈페이지 첫 화면은 어떻게 바뀌었나요?', '한 문장을 몇 번이나 고쳤나요?', '어느 쪽에 더 마음이 가나요?', '소개서는 어떻게 바뀌었나요?']
 SHORT = ['시작', '컨텍스트', '레퍼런스', '프롬프트']
 LENGTH = {'60': (SHORT, ['모두 따라 할 필요는']), '90': (SHORT + ['에이전트', '결과 검토'], ['모두 따라 할 필요는']), '180': (SHORT + ['에이전트', '결과 검토', '직접 해 보기'], ['무엇을 넣어도 되나요'])}
 END = ('오늘 맡길 일', '이 자료는 어떻게 쓰면 되나요?')
@@ -89,7 +89,7 @@ def apply(C, g, base):
     for x in Y:
         k = x['k']
         if k != last:
-            head = x['c'] == 'mod' or k == 0; name = MOD[k][0] if head else {'정리': '마무리', '직접 해 보기': '마무리'}.get(MOD[k][0], MOD[k][0]); last = k
+            head = x['c'] == 'mod' or k == 0; name = MOD[k][0] if head else {'업무 문서': '마무리', '직접 해 보기': '마무리'}.get(MOD[k][0], MOD[k][0]); last = k
             if head or M2[-1][0] != name: M2.append([name, at[x['i']], k, head])
         if x['c'] == 'mod' and '<div class="no">' in x['b']: no += 1; x['b'] = re.sub(r'<div class="no">\d+</div>', f'<div class="no">{no}</div>', x['b']); M2[-1].append(no)
         x['k'] = len(M2) - 1
@@ -98,7 +98,7 @@ def apply(C, g, base):
         if '<ol class="toc2">' in x['b']:
             x['b'] = re.sub(r'<ol class="toc2">.*</ol>', f'<ol class="toc2" style="grid-template-rows:repeat({-(-len(L) // 2)},auto)">' + ''.join(f'<li><button type="button" data-n="#{q[1]}"><i>{q[4] if len(q) > 4 else "+"}</i><b>{e(q[0])}</b><span>{QS[q[2]]}</span></button></li>' for q in L) + '</ol>', x['b'], flags=re.S)
             tail = '차례로 다루고, 끝에서 직접 해 봅니다.' if any(q[0] == '직접 해 보기' for q in L) else '차례로 다룹니다.'
-            x['b'] = x['b'].replace('여덟 가지 질문을 차례로 다루고, 끝에서 직접 해 봅니다.', f'{num[no]} 가지 질문을 {tail}')
+            x['b'] = x['b'].replace('일곱 가지 질문을 차례로 다루고, 끝에서 직접 해 봅니다.', f'{num[no]} 가지 질문을 {tail}')
         x['b'] = re.sub(r' data-n="(#?)(\d+)"', lambda q: f' data-n="{q[2]}"' if q[1] else f' data-n="{at[int(q[2])]}"' if int(q[2]) in at else '', x['b'])
     # 표지
     if Y[0]['c'] == 'cover':
