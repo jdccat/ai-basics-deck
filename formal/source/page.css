@@ -139,3 +139,5 @@ figure{margin:0}.hb{width:100%;height:100%;object-fit:cover;display:block}
 @media not all and (max-width:900px){.t12 tbody th,.t12 tbody td{font-size:20.5px;padding:8px 16px 8px 0}.full:has(.dense) .bd{padding-top:44px}.full:has(.t12) .bd{padding-top:34px}.dense tbody th,.dense tbody td{font-size:23px}.t12.dense tbody th,.t12.dense tbody td{font-size:20.5px}.su.dense tbody td,.su.dense tbody th{padding:16px 22px 16px 0}.dk.sq .bd>p:not(.src){max-width:600px}}
 @media not all and (max-width:900px){.dense.big tbody th,.dense.big tbody td{font-size:28px;padding:20px 22px 20px 0;line-height:1.45}.dense.big thead th{font-size:22px}.dense.big tbody td:last-child{font-weight:400}.dense.last tbody td:last-child{color:var(--g)}.dense.last tbody tr:last-child>*{color:var(--b);font-weight:700}}
 @media print{.dense.big tbody th,.dense.big tbody td{font-size:28px;padding:20px 22px 20px 0}}
+
+.say.nv .bd>p{color:#d3deee}

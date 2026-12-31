@@ -7,13 +7,13 @@
 | | 정중한 버전: AI 활용의 기본 | 원본: AI 기본은 하는 법 |
 |---|---|---|
 | 어울리는 곳 | 전사 교육, 임원과 팀장 대상 | 팀 안의 편한 공유회 |
-| 분량 | 86장 | 197장 |
+| 분량 | 87장 | 197장 |
 | PPT | [ai-basics-formal.pptx](formal/ai-basics-formal.pptx) | [ai-basics.pptx](original/ai-basics.pptx) |
 | HTML | [ai-basics-formal.html](formal/ai-basics-formal.html) | [ai-basics.html](original/ai-basics.html), [바로 보기](https://edu.wishket.com/ai-basics/?src=doc:ai-basics:github) |
 | 발표자 노트 | 모든 장에 있음 | 없음 |
 | 실습 | 환경 준비와 프롬프트 7개 | 복사해 쓰는 프롬프트 |
 
-PPT는 눌러서 답을 여는 장과 넘겨 보는 화면을 여러 쪽으로 나누어, 쪽수가 HTML보다 많습니다(103쪽, 246쪽).
+PPT는 눌러서 답을 여는 장과 넘겨 보는 화면을 여러 쪽으로 나누어, 쪽수가 HTML보다 많습니다(104쪽, 246쪽).
 
 ## 쓰는 방법
 
